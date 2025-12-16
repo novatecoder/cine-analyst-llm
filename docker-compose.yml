@@ -1,0 +1,49 @@
+version: '3'
+
+services:
+  # 1. Vector DB: OpenSearch (텍스트 검색용)
+  opensearch:
+    image: opensearchproject/opensearch:2.11.0
+    container_name: opensearch-node
+    environment:
+      - discovery.type=single-node
+      - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m" # 메모리 제한 (PC 버벅임 방지)
+      - DISABLE_INSTALL_DEMO_CONFIG=true
+      - DISABLE_SECURITY_PLUGIN=true # 개발 편의를 위해 보안 플러그인 비활성화 ⭐️
+    ports:
+      - "9200:9200"
+      - "9600:9600"
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+
+  # 2. OpenSearch Dashboard (데이터 확인용 GUI - 선택사항)
+  # 접속 주소: http://localhost:5601
+  opensearch-dashboards:
+    image: opensearchproject/opensearch-dashboards:2.11.0
+    container_name: opensearch-dashboards
+    ports:
+      - "5601:5601"
+    environment:
+      OPENSEARCH_HOSTS: '["http://opensearch-node:9200"]'
+      DISABLE_SECURITY_DASHBOARDS_PLUGIN: "true"
+    depends_on:
+      - opensearch
+
+  # 3. Graph DB: Neo4j (관계 추론용)
+  # 접속 주소: http://localhost:7474 (ID: neo4j / PW: password)
+  neo4j:
+    image: neo4j:5.15.0
+    container_name: neo4j-node
+    ports:
+      - "7474:7474" # HTTP GUI
+      - "7687:7687" # Bolt Protocol (Python 연결용)
+    environment:
+      - NEO4J_AUTH=neo4j/password # ⭐️ Python 코드랑 맞춰둔 비번입니다
+      - NEO4J_dbms_memory_heap_initial__size=512m
+      - NEO4J_dbms_memory_heap_max__size=1G
+    volumes:
+      - neo4j-data:/data
+
+volumes:
+  opensearch-data:
+  neo4j-data:

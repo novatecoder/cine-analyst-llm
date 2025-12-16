@@ -1,0 +1,14 @@
+# --- Data & Utils ---
+pandas
+numpy
+datasets
+huggingface_hub
+
+# --- RAG & Graph (나중에 사용) ---
+langchain
+langgraph
+neo4j
+opensearch-py
+sentence-transformers
+langchain_community
+grandalf

@@ -1,0 +1,32 @@
+# --- Python & Cache ---
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+
+# --- Virtual Environment (필수!) ---
+venv/
+.venv/
+env/
+
+# --- Large Files (데이터 및 모델 절대 무시) ---
+data/
+models/
+outputs/
+*.pth
+*.safetensors
+*.bin
+*.h5
+*.msgpack
+
+# --- Unsloth & HuggingFace Cache ---
+unsloth_compiled_cache/
+.cache/
+
+# --- IDE Settings (개인 설정 파일) ---
+.vscode/
+.idea/
+*.swp
+
+# --- Logs ---
+*.log
